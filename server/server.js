@@ -25,9 +25,24 @@ if (!fs.existsSync(uploadsDir)) {
 
 // ─── Middleware ─────────────────────────────────────────────────────────────
 
+const allowedOrigins = [
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'https://the-breeze-cafe-lounge-hv9evhf4h-pranjal-kauls-projects.vercel.app',
+  process.env.CLIENT_URL,
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5174',
+    origin: (origin, callback) => {
+      // Allow requests with no origin (mobile apps, Postman, curl)
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error(`CORS: Origin ${origin} not allowed`));
+      }
+    },
     credentials: true,
   })
 );

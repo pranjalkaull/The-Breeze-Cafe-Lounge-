@@ -1,11 +1,11 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:5002/api',
+  baseURL: 'https://the-breeze-cafe-lounge-hv9evhf4h-pranjal-kauls-projects.vercel.app/api',
   timeout: 15000,
 });
 
-export const IMG_BASE = 'http://localhost:5002/uploads/';
+export const IMG_BASE = 'https://the-breeze-cafe-lounge-hv9evhf4h-pranjal-kauls-projects.vercel.app/uploads/';
 
 // Request interceptor — attach JWT
 api.interceptors.request.use(
@@ -77,7 +77,7 @@ export const createTable = (data) => api.post('/tables', data);
 export const updateTable = (id, data) => api.put(`/tables/${id}`, data);
 export const deleteTable = (id) => api.delete(`/tables/${id}`);
 export const getQRDownloadUrl = (id) =>
-  `http://localhost:5002/api/tables/${id}/qr`;
+  `https://the-breeze-cafe-lounge-hv9evhf4h-pranjal-kauls-projects.vercel.app/api/tables/${id}/qr`;
 
 // ── Analytics ─────────────────────────────────────────────────
 export const getAnalyticsSummary = () => api.get('/analytics/summary');
