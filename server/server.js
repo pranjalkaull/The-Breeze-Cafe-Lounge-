@@ -107,11 +107,15 @@ const PORT = process.env.PORT || 5002;
 
 const startServer = async () => {
   await connectDB();
-  app.listen(PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${PORT}`);
-    console.log(`🌍 Environment: ${process.env.NODE_ENV}`);
-    console.log(`📁 Uploads served at http://localhost:${PORT}/uploads`);
-  });
+  if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+    app.listen(PORT, () => {
+      console.log(`🚀 Server running on http://localhost:${PORT}`);
+      console.log(`🌍 Environment: ${process.env.NODE_ENV}`);
+      console.log(`📁 Uploads served at http://localhost:${PORT}/uploads`);
+    });
+  }
 };
 
 startServer();
+
+module.exports = app;
