@@ -1,0 +1,71 @@
+.tables-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.table-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: var(--transition);
+}
+
+.table-card:hover { border-color: var(--border); box-shadow: var(--shadow); }
+.inactive-table { opacity: 0.6; }
+
+.table-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.table-number-badge {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.qr-preview {
+  background: #fff;
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-img {
+  width: 100%;
+  max-width: 160px;
+  margin: 0 auto;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.table-card-url {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  text-align: center;
+}
+
+.table-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+}
+.table-status.active { color: var(--success); }
+.table-status.inactive { color: var(--danger); }
+
+.table-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.table-card-actions .btn:first-child { flex: 1; justify-content: center; }
+
+.qr-instructions { padding: 14px 18px; }

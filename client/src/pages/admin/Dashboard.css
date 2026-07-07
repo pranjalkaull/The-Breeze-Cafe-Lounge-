@@ -1,0 +1,209 @@
+.dashboard { animation: fadeIn 0.3s ease; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--stat-color, var(--accent));
+  opacity: 0.6;
+}
+
+.stat-card:hover {
+  border-color: var(--border);
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  transform: translateY(-2px);
+}
+
+.stat-icon-wrap { margin-bottom: 10px; }
+.stat-icon { font-size: 1.5rem; }
+.stat-value { font-size: 2rem; font-weight: 800; margin-bottom: 4px; }
+.stat-label { font-size: 0.78rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Dashboard grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.dashboard-card { display: flex; flex-direction: column; }
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.live-dot {
+  width: 8px; height: 8px;
+  background: var(--danger);
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Live orders */
+.live-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  overflow-y: auto;
+  max-height: 320px;
+}
+
+.live-order-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  transition: var(--transition);
+}
+
+.live-order-card:hover { border-color: var(--border); }
+
+.live-order-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.live-order-table {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.live-order-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.live-order-items span {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.live-order-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.live-order-total { font-weight: 700; font-size: 0.9rem; color: var(--accent); }
+.live-order-time { font-size: 0.75rem; color: var(--text-muted); }
+
+/* Popular items */
+.popular-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.popular-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.popular-rank {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.popular-info { flex: 1; }
+.popular-name { font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+
+.popular-bar-wrap {
+  background: var(--bg-secondary);
+  border-radius: 99px;
+  height: 4px;
+  overflow: hidden;
+}
+
+.popular-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.8s ease;
+}
+
+.popular-count {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Quick actions */
+.quick-actions { margin-top: 4px; }
+.quick-title { font-size: 1rem; font-weight: 700; margin-bottom: 14px; }
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 12px;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.quick-card:hover {
+  color: var(--accent);
+  border-color: var(--border);
+  background: var(--bg-card-hover);
+}
+
+.quick-icon { font-size: 1.4rem; }
+.quick-label { font-size: 0.75rem; font-weight: 600; }
+
+@media (max-width: 1100px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .quick-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .quick-grid { grid-template-columns: repeat(2, 1fr); }
+}

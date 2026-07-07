@@ -1,0 +1,38 @@
+.settings-page { animation: fadeIn 0.3s ease; }
+
+.settings-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 6px;
+  flex-wrap: wrap;
+}
+
+.settings-tab {
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  cursor: pointer;
+  font-family: var(--font);
+  background: none;
+  border: none;
+}
+
+.settings-tab:hover { color: var(--text-primary); background: var(--bg-card-hover); }
+.settings-tab.active { background: var(--accent); color: #0D0A08; }
+
+.settings-body { padding: 28px; }
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 600px) { .settings-grid { grid-template-columns: 1fr; } }

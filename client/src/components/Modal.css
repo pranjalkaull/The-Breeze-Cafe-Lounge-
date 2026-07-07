@@ -1,0 +1,8 @@
+.modal-sm { max-width: 380px; }
+.modal-md { max-width: 520px; }
+.modal-lg { max-width: 720px; }
+.modal-xl { max-width: 900px; }
+
+.modal-body {
+  color: var(--text-primary);
+}

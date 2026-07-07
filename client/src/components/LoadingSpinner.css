@@ -1,0 +1,32 @@
+.loading-fullpage {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  gap: 16px;
+}
+
+.loading-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.loading-message {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  animation: pulse 1.5s ease infinite;
+}
